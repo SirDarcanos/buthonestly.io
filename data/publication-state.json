@@ -171,6 +171,15 @@
         "status": "delivered"
       }
     },
+    "leading-through-inquiry": {
+      "newsletter": {
+        "broadcastId": 27415812,
+        "status": "draft"
+      },
+      "indexNow": {
+        "contentHash": "5e64dbc46e6c539c96e1321449c3750c765558800908151e1b2f425ce0e617c4"
+      }
+    },
     "learning-care-without-feeling": {
       "indexNow": {
         "contentHash": "f40d4b3c25b84a511f9b24a5bf6fcf8a0532bbe6fe3815e2bd2f0963f6fa9c45"
