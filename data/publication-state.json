@@ -174,7 +174,7 @@
     "leading-through-inquiry": {
       "newsletter": {
         "broadcastId": 27415812,
-        "status": "draft"
+        "status": "delivery-requested"
       },
       "indexNow": {
         "contentHash": "5e64dbc46e6c539c96e1321449c3750c765558800908151e1b2f425ce0e617c4"
