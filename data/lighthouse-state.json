@@ -660,6 +660,9 @@
       "598615664932295622961c5743261421c2298ac88bf9d82506dc381b2c91548a",
       "dac6a5c8cf15852b87f19575f66e62d39c81fe6e4ddef35d4d793a368e5b4932"
     ],
+    "leading-through-inquiry": [
+      "5e64dbc46e6c539c96e1321449c3750c765558800908151e1b2f425ce0e617c4"
+    ],
     "learning-care-without-feeling": [
       "f40d4b3c25b84a511f9b24a5bf6fcf8a0532bbe6fe3815e2bd2f0963f6fa9c45"
     ],
@@ -788,9 +791,8 @@
       "status": "passed"
     },
     "mobile:/": {
-      "checkedAt": "2026-11-23T17:33:55.872Z",
-      "consecutivePasses": 27,
-      "observationId": "45228966155:mobile",
+      "checkedAt": "2026-12-02T08:57:02.139Z",
+      "consecutivePasses": 28,
       "openIssueNumber": null,
       "status": "passed"
     },
@@ -821,6 +823,12 @@
     "mobile:/javascript-dice-roller/": {
       "checkedAt": "2026-09-02T04:18:44.417Z",
       "consecutivePasses": 2,
+      "openIssueNumber": null,
+      "status": "passed"
+    },
+    "mobile:/leading-through-inquiry/": {
+      "checkedAt": "2026-12-02T08:57:02.139Z",
+      "consecutivePasses": 1,
       "openIssueNumber": null,
       "status": "passed"
     },
