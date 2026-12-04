@@ -8,7 +8,7 @@
 [![Astro](https://img.shields.io/badge/Astro-7-bc52ee?style=flat-square&logo=astro&logoColor=white)](https://astro.build)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind-4-38bdf8?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
 ![Node version](https://img.shields.io/badge/Node.js->=24-3c873a?style=flat-square&logo=nodedotjs&logoColor=white)
-[![Cloudflare Pages](https://img.shields.io/badge/Cloudflare-Pages-f38020?style=flat-square&logo=cloudflare&logoColor=white)](https://pages.cloudflare.com)
+[![Hosted at Spacefast](https://img.shields.io/badge/Hosted%20at-Spacefast-246334?style=flat-square)](https://spacefast.com/)
 [![License](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)](LICENSE)
 
 Honest essays on leadership, programming, and the messy overlap between humans and tech.
@@ -312,19 +312,17 @@ The publication orchestrator waits for a pending Essay's expected content hash
 on the production hostname before newsletter delivery or IndexNow follow-up.
 If the hash is missing or stale, it requests a deployment and verifies again.
 
-Cloudflare Pages remains the default deployment provider and uses the
-`CF_DEPLOY_HOOK_URL` in the CI 1Password Environment. To switch deployment to
-Spacefast, set the GitHub Actions variable `SITE_DEPLOY_PROVIDER` to `spacefast`
-and `SPACEFAST_SPACE` to the destination Space ID. Add a publish credential for
-that Space as `SPACEFAST_TOKEN` in the CI 1Password Environment. The Publication
-workflow builds with Node 24 and the pinned pnpm version and uploads `dist/` on
-site changes, manual runs, and on demand for scheduled Essays. Add `FATHOM_SITE_ID` to that
-same 1Password Environment to retain production analytics.
+Spacefast serves `buthonestly.io` behind Cloudflare's DNS and proxy. The
+Publication workflow builds with Node 24 and the pinned pnpm version, then
+uploads `dist/` on site changes to `main`, manual runs, and when a scheduled
+Essay needs a fresh build. The GitHub Actions variables `SITE_DEPLOY_PROVIDER`
+(`spacefast`) and `SPACEFAST_SPACE` select the provider and Space. The CI
+1Password Environment supplies `SPACEFAST_TOKEN` for uploads and
+`FATHOM_SITE_ID` for production analytics.
 
-Before switching DNS, request a known Essay's `.md` URL on the Spacefast
-hostname and verify a `200` with `Content-Type: text/markdown` and a raw Markdown
-body. Repeat on the canonical hostname after cutover, and check its redirects,
-404 page, and public `robots.txt` before retiring Pages.
+After a hosting change, check the canonical hostname's redirects, 404 page,
+and public `robots.txt`. A known Essay's `.md` URL should return `200` with
+`Content-Type: text/markdown` and a raw Markdown body.
 
 Keep the Pages site attached until rollback has been rehearsed. Before rolling
 back, rebuild Pages from current `main` and verify the latest published Essay
@@ -362,7 +360,8 @@ Project environment variables:
 | Variable                         | Used for                                                                 |
 | -------------------------------- | ------------------------------------------------------------------------ |
 | `FATHOM_SITE_ID`                 | Analytics, `main`-branch production builds only.                         |
-| `CF_DEPLOY_HOOK_URL`             | Cloudflare Pages deployment requests.                                    |
+| `SPACEFAST_TOKEN`                | Publish credential for the production Space.                             |
+| `CF_DEPLOY_HOOK_URL`             | Cloudflare Pages deployment requests during rollback.                    |
 | `KIT_API_KEY`                    | Kit broadcast lookup, draft creation, and delivery.                      |
 | `KIT_EMAIL_TEMPLATE_ID`          | Optional maintained Kit account template.                                |
 | `SITE_URL`                       | Optional production-origin override for publication checks.              |
@@ -373,11 +372,11 @@ Project environment variables:
 | `NARRATION_R2_BUCKET`            | Required R2 bucket name for Narration upload.                            |
 
 Local commands receive these values from a 1Password Environment. GitHub
-Actions uses the CI Environment for publication and generated-state secrets;
-Cloudflare Pages keeps its build-time variables in the Cloudflare dashboard.
+Actions uses the CI Environment for publication and generated-state secrets.
+Cloudflare Pages, if used for rollback, keeps its build-time variables in the
+Cloudflare dashboard.
 
 The Spacefast deployment script passes the Fathom site ID only to the production
-build. Leave it unset when building a rehearsal preview. On Cloudflare Pages,
-the Fathom script is skipped when `CF_PAGES_BRANCH` is set to anything but `main`. To keep your own visits out, run
+build. Leave it unset when building a rehearsal preview. To keep your own visits out, run
 `fathom.blockTrackingForMe()` once in the browser console on the live site —
 it persists in local storage (`enableTrackingForMe()` reverses it).
