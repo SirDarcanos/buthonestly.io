@@ -14,7 +14,7 @@ interface Props {
 
 const { src, alt } = Astro.props;
 const hasCaption = Astro.slots.has("default");
-const formats = src.format === "gif" ? ["webp"] : ["avif", "webp"];
+const formats = src.format === "gif" ? ["webp"] : ["avif"];
 ---
 
 <figure>
