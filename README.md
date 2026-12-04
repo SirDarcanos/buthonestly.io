@@ -260,11 +260,11 @@ source-control steps.
 
 ## Automation
 
-| Workflow          | Runs                         | Does                                                                                     |
-| ----------------- | ---------------------------- | ---------------------------------------------------------------------------------------- |
-| `ci.yml`          | Pull requests, main pushes   | Tests failure detection, formatting, content, and production build.                      |
-| `publication.yml` | Hourly, essay pushes, manual | Deploys expected versions, resumes Kit broadcasts, and submits changed URLs to IndexNow. |
-| `related.yml`     | Essay pushes, manual         | Regenerates and commits the semantic related-essay map.                                  |
+| Workflow          | Runs                                   | Does                                                                                     |
+| ----------------- | -------------------------------------- | ---------------------------------------------------------------------------------------- |
+| `ci.yml`          | Pull requests, main pushes             | Tests failure detection, formatting, content, and production build.                      |
+| `publication.yml` | Hourly, site changes on `main`, manual | Deploys expected versions, resumes Kit broadcasts, and submits changed URLs to IndexNow. |
+| `related.yml`     | Essay pushes, manual                   | Regenerates and commits the semantic related-essay map.                                  |
 
 Scheduled runs matter because a date passing is not a push. The publication
 orchestrator makes an essay live within the hourly window. It records a Kit draft
@@ -308,11 +308,31 @@ credentials are available only to commands wrapped by `op run`; the wrapper
 removes the service-account token before starting the project command. Keep the
 service account read-only and scoped to that Environment.
 
-Cloudflare Pages builds `dist/` from `main`. The publication orchestrator reads
-each pending essay's `data-content-version`, requests the Pages deploy hook when
-the expected hash is missing or stale, and waits for that exact version before
-IndexNow follow-up. The hook is held as `CF_DEPLOY_HOOK_URL` in the 1Password
-Environment. Two R2 buckets are served directly over custom domains:
+The publication orchestrator waits for a pending Essay's expected content hash
+on the production hostname before newsletter delivery or IndexNow follow-up.
+If the hash is missing or stale, it requests a deployment and verifies again.
+
+Cloudflare Pages remains the default deployment provider and uses the
+`CF_DEPLOY_HOOK_URL` in the CI 1Password Environment. To switch deployment to
+Spacefast, set the GitHub Actions variable `SITE_DEPLOY_PROVIDER` to `spacefast`
+and `SPACEFAST_SPACE` to the destination Space ID. Add a publish credential for
+that Space as `SPACEFAST_TOKEN` in the CI 1Password Environment. The Publication
+workflow builds with Node 24 and the pinned pnpm version and uploads `dist/` on
+site changes, manual runs, and on demand for scheduled Essays. Add `FATHOM_SITE_ID` to that
+same 1Password Environment to retain production analytics.
+
+Before switching DNS, request a known Essay's `.md` URL on the Spacefast
+hostname and verify a `200` with `Content-Type: text/markdown` and a raw Markdown
+body. Repeat on the canonical hostname after cutover, and check its redirects,
+404 page, and public `robots.txt` before retiring Pages.
+
+Keep the Pages site attached until rollback has been rehearsed. Before rolling
+back, rebuild Pages from current `main` and verify the latest published Essay
+hashes on the Pages hostname. Then restore the prior website DNS, clear
+`SITE_DEPLOY_PROVIDER` to resume using the Pages hook, and verify those hashes
+on the canonical hostname. Leave the R2 hostnames and Kit configuration unchanged.
+
+Two R2 buckets are served directly over custom domains:
 `downloads.buthonestly.io` for essay downloads and
 `static.buthonestly.io` for Narrations. See [DOWNLOADS.md](DOWNLOADS.md)
 for how to add a file.
@@ -356,8 +376,8 @@ Local commands receive these values from a 1Password Environment. GitHub
 Actions uses the CI Environment for publication and generated-state secrets;
 Cloudflare Pages keeps its build-time variables in the Cloudflare dashboard.
 
-The Fathom script is skipped when `CF_PAGES_BRANCH` is set to anything but
-`main`, so preview deploys never pollute the stats even if the variable is set
-for the Preview environment. To keep your own visits out, run
+The Spacefast deployment script passes the Fathom site ID only to the production
+build. Leave it unset when building a rehearsal preview. On Cloudflare Pages,
+the Fathom script is skipped when `CF_PAGES_BRANCH` is set to anything but `main`. To keep your own visits out, run
 `fathom.blockTrackingForMe()` once in the browser console on the live site —
 it persists in local storage (`enableTrackingForMe()` reverses it).

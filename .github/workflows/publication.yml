@@ -4,7 +4,17 @@ on:
   push:
     branches: [main]
     paths:
-      - "src/content/essays/**"
+      - "src/**"
+      - "public/**"
+      - "config/**"
+      - "data/related.json"
+      - "scripts/**"
+      - "astro.config.mjs"
+      - "package.json"
+      - "pnpm-lock.yaml"
+      - "pnpm-workspace.yaml"
+      - "tsconfig.json"
+      - ".github/workflows/publication.yml"
   schedule:
     - cron: "5 * * * *"
     - cron: "15 13 * * *"
@@ -12,18 +22,24 @@ on:
 
 concurrency:
   group: publication
-  cancel-in-progress: false
+  queue: max
 
 permissions:
   contents: read
 
+env:
+  SITE_DEPLOY_PROVIDER: ${{ vars.SITE_DEPLOY_PROVIDER }}
+  SPACEFAST_SPACE: ${{ vars.SPACEFAST_SPACE }}
+
 jobs:
   publish:
+    if: ${{ github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
         with:
+          ref: main
           fetch-depth: 0
           persist-credentials: false
 
@@ -45,6 +61,20 @@ jobs:
           version: latest
 
       - run: pnpm install --frozen-lockfile
+
+      - name: Install pinned Spacefast CLI
+        id: install_spacefast
+        if: ${{ vars.SITE_DEPLOY_PROVIDER == 'spacefast' }}
+        continue-on-error: true
+        run: npm install --global spacefast@0.9.0
+
+      - name: Deploy changes to Spacefast
+        id: deploy_spacefast
+        if: ${{ steps.install_spacefast.outcome == 'success' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') }}
+        continue-on-error: true
+        env:
+          OP_SERVICE_ACCOUNT_TOKEN: ${{ secrets.OP_SERVICE_ACCOUNT_TOKEN }}
+        run: op run --environment "${{ vars.OP_ENVIRONMENT_ID }}" -- env -u OP_SERVICE_ACCOUNT_TOKEN node scripts/deploy-spacefast.mjs
 
       - name: Prepare publication actions
         id: publication_prepare
@@ -90,11 +120,13 @@ jobs:
       - name: Report provider failures
         if: always()
         env:
+          INSTALL_OUTCOME: ${{ steps.install_spacefast.outcome }}
+          DEPLOY_OUTCOME: ${{ steps.deploy_spacefast.outcome }}
           PREPARE_OUTCOME: ${{ steps.publication_prepare.outcome }}
           CHECKPOINT_OUTCOME: ${{ steps.publication_checkpoint.outcome }}
           RESUME_OUTCOME: ${{ steps.publication_resume.outcome }}
           FINAL_CHECKPOINT_OUTCOME: ${{ steps.publication_final_checkpoint.outcome }}
         run: |
-          if [[ "$PREPARE_OUTCOME" == "failure" || "$CHECKPOINT_OUTCOME" == "failure" || "$RESUME_OUTCOME" == "failure" || "$FINAL_CHECKPOINT_OUTCOME" == "failure" ]]; then
+          if [[ "$INSTALL_OUTCOME" == "failure" || "$DEPLOY_OUTCOME" == "failure" || "$PREPARE_OUTCOME" == "failure" || "$CHECKPOINT_OUTCOME" == "failure" || "$RESUME_OUTCOME" == "failure" || "$FINAL_CHECKPOINT_OUTCOME" == "failure" ]]; then
             exit 1
           fi

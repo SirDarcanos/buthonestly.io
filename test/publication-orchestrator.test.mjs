@@ -1207,7 +1207,36 @@ test("the publication workflow owns hourly, essay-change, and manual orchestrati
   assert.match(workflow, /cron: ["']15 13 \* \* \*["']/);
   assert.match(workflow, /workflow_dispatch:/);
   assert.match(workflow, /push:/);
-  assert.match(workflow, /src\/content\/essays\/\*\*/);
+  assert.match(workflow, /"src\/\*\*"/);
+  assert.match(workflow, /"public\/\*\*"/);
+  assert.match(workflow, /"data\/related\.json"/);
+  assert.match(
+    workflow,
+    /steps\.install_spacefast\.outcome == 'success' && \(github\.event_name == 'push' \|\| github\.event_name == 'workflow_dispatch'\)/,
+  );
+  assert.match(workflow, /node scripts\/deploy-spacefast\.mjs/);
+  assert.match(
+    workflow,
+    /id: install_spacefast\n[^\n]*\n\s+continue-on-error: true/,
+  );
+  assert.match(
+    workflow,
+    /INSTALL_OUTCOME: \$\{\{ steps\.install_spacefast\.outcome \}\}/,
+  );
+  assert.match(workflow, /"\$INSTALL_OUTCOME" == "failure"/);
+  assert.match(
+    workflow,
+    /id: deploy_spacefast\n[^\n]*\n\s+continue-on-error: true/,
+  );
+  assert.match(
+    workflow,
+    /DEPLOY_OUTCOME: \$\{\{ steps\.deploy_spacefast\.outcome \}\}/,
+  );
+  assert.match(workflow, /"\$DEPLOY_OUTCOME" == "failure"/);
+  assert.doesNotMatch(
+    workflow,
+    /steps\.deploy_spacefast\.outcome != 'failure'/,
+  );
   assert.match(workflow, /contents: read/);
   assert.match(workflow, /persist-credentials: false/);
   assert.match(workflow, /uses: 1password\/install-cli-action@v4/);
@@ -1231,7 +1260,7 @@ test("the publication workflow owns hourly, essay-change, and manual orchestrati
   );
   assert.doesNotMatch(workflow, /GIT_SSH_COMMAND|ssh-key:/);
   assert.match(workflow, /group: publication/);
-  assert.match(workflow, /cancel-in-progress: false/);
+  assert.match(workflow, /concurrency:\n\s+group: publication\n\s+queue: max/);
   assert.match(workflow, /timeout-minutes: 30/);
   assert.equal(workflow.match(/pnpm run publication/g)?.length, 2);
   assert.match(workflow, /Record draft identities and partial successes/);
