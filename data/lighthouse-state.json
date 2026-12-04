@@ -763,7 +763,7 @@
   "issues": {},
   "outcomes": {
     "desktop:/": {
-      "checkedAt": "2026-12-04T07:36:50.613Z",
+      "checkedAt": "2026-12-04T08:02:02.291Z",
       "consecutivePasses": 0,
       "openIssueNumber": null,
       "status": "audit-failed"
