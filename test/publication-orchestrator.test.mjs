@@ -1224,6 +1224,14 @@ test("the publication workflow owns hourly, essay-change, and manual orchestrati
     /INSTALL_OUTCOME: \$\{\{ steps\.install_spacefast\.outcome \}\}/,
   );
   assert.match(workflow, /"\$INSTALL_OUTCOME" == "failure"/);
+  for (const phase of ["publication_prepare", "publication_resume"]) {
+    assert.match(
+      workflow,
+      new RegExp(
+        `id: ${phase}\\n(?:[^\\n]*\\n){0,4}\\s+SPACEFAST_INSTALL_OUTCOME: \\$\\{\\{ steps\\.install_spacefast\\.outcome \\}\\}`,
+      ),
+    );
+  }
   assert.match(
     workflow,
     /id: deploy_spacefast\n[^\n]*\n\s+continue-on-error: true/,

@@ -115,6 +115,20 @@ test("defaults to Pages and accepts the Actions case-insensitive provider select
   );
 });
 
+test("does not resolve, build, or upload when the pinned CLI did not install", async () => {
+  for (const outcome of ["failure", "skipped", "cancelled", ""]) {
+    const deployment = createSpacefastDeploymentPort({
+      env: { ...env, SPACEFAST_INSTALL_OUTCOME: outcome },
+      execute: async () => assert.fail("unexpected deploy command"),
+      readRevision: async () => assert.fail("unexpected revision lookup"),
+    });
+    await assert.rejects(
+      deployment.request(),
+      /pinned Spacefast CLI is unavailable/,
+    );
+  }
+});
+
 test("fails before running any commands without an explicit Space and token", async () => {
   for (const name of ["SPACEFAST_SPACE", "SPACEFAST_TOKEN"]) {
     const deployment = createSpacefastDeploymentPort({

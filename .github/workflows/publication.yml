@@ -80,6 +80,7 @@ jobs:
         id: publication_prepare
         continue-on-error: true
         env:
+          SPACEFAST_INSTALL_OUTCOME: ${{ steps.install_spacefast.outcome }}
           OP_SERVICE_ACCOUNT_TOKEN: ${{ secrets.OP_SERVICE_ACCOUNT_TOKEN }}
           PUBLICATION_MONITORING_HANDOFF_FILE: artifacts/publication-monitoring-handoff.json
         run: op run --environment "${{ vars.OP_ENVIRONMENT_ID }}" -- env -u OP_SERVICE_ACCOUNT_TOKEN pnpm run publication
@@ -96,6 +97,7 @@ jobs:
         if: ${{ always() && steps.publication_checkpoint.outcome == 'success' }}
         continue-on-error: true
         env:
+          SPACEFAST_INSTALL_OUTCOME: ${{ steps.install_spacefast.outcome }}
           OP_SERVICE_ACCOUNT_TOKEN: ${{ secrets.OP_SERVICE_ACCOUNT_TOKEN }}
           PUBLICATION_MONITORING_HANDOFF_FILE: artifacts/publication-monitoring-handoff.json
         run: op run --environment "${{ vars.OP_ENVIRONMENT_ID }}" -- env -u OP_SERVICE_ACCOUNT_TOKEN pnpm run publication

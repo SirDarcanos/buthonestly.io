@@ -49,9 +49,18 @@ export const createSpacefastDeploymentPort = ({
       HOME,
       FATHOM_SITE_ID,
       GITHUB_REPOSITORY,
+      SPACEFAST_INSTALL_OUTCOME,
       SPACEFAST_SPACE,
       SPACEFAST_TOKEN,
     } = env;
+    if (
+      SPACEFAST_INSTALL_OUTCOME !== undefined &&
+      SPACEFAST_INSTALL_OUTCOME !== "success"
+    ) {
+      throw new Error(
+        "The pinned Spacefast CLI is unavailable; deployment was skipped.",
+      );
+    }
     if (!SPACEFAST_SPACE || !SPACEFAST_TOKEN) {
       throw new Error(
         "Spacefast deploy requires SPACEFAST_SPACE and SPACEFAST_TOKEN.",
