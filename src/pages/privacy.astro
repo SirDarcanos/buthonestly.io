@@ -2,6 +2,11 @@
 import Container from "../components/Container.astro";
 import Layout from "../layouts/Layout.astro";
 import Label from "../components/Label.astro";
+
+const websiteHost =
+  import.meta.env.SITE_DEPLOY_PROVIDER === "spacefast"
+    ? "Spacefast"
+    : "Cloudflare Pages";
 ---
 
 <Layout
@@ -97,10 +102,9 @@ import Label from "../components/Label.astro";
 
     <h2 class="mt-12 text-2xl">Hosting &amp; files</h2>
     <p class="mt-4">
-      The site is static and served by Cloudflare Pages, and downloads and media
-      are served from Cloudflare too. Like any web host, Cloudflare may
-      transiently process request data (such as IP addresses) to deliver files
-      and guard against abuse, under its own policies.
+      {websiteHost} serves the website. Cloudflare serves downloads and media. These
+      hosts may process request data, such as IP addresses, to deliver files and protect
+      their services from abuse.
     </p>
 
     <h2 class="mt-12 text-2xl">Questions</h2>

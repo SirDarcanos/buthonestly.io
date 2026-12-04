@@ -11,6 +11,10 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { loadEssayInventory } from "../src/lib/essay-inventory.mjs";
 import { runPublication } from "../src/lib/publication-orchestrator.mjs";
+import {
+  createSpacefastDeploymentPort,
+  resolveDeploymentProvider,
+} from "./deploy-spacefast.mjs";
 
 const STATE_FILE = "data/publication-state.json";
 const MONITORING_HANDOFF_FILE = "artifacts/publication-monitoring-handoff.json";
@@ -378,9 +382,11 @@ async function main() {
       load: ({ now }) => loadEssayInventory({ siteUrl, now }),
     },
     state: createFileStatePort(),
-    deployment: createDeploymentPort({
-      hookUrl: process.env.CF_DEPLOY_HOOK_URL,
-    }),
+    deployment:
+      resolveDeploymentProvider(process.env.SITE_DEPLOY_PROVIDER) ===
+      "spacefast"
+        ? createSpacefastDeploymentPort()
+        : createDeploymentPort({ hookUrl: process.env.CF_DEPLOY_HOOK_URL }),
     production: createProductionPort({}),
     indexNow: {
       submit: async (urls) => {
