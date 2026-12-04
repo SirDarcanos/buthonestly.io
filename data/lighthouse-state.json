@@ -877,9 +877,8 @@
       "status": "passed"
     },
     "mobile:/when-ai-stops-being-a-tool/": {
-      "checkedAt": "2026-11-23T17:33:55.872Z",
-      "consecutivePasses": 6,
-      "observationId": "45228966155:mobile",
+      "checkedAt": "2026-12-04T07:32:04.823Z",
+      "consecutivePasses": 7,
       "openIssueNumber": null,
       "status": "passed"
     },
