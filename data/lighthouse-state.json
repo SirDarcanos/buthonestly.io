@@ -763,10 +763,10 @@
   "issues": {},
   "outcomes": {
     "desktop:/": {
-      "checkedAt": "2026-12-04T08:02:02.291Z",
-      "consecutivePasses": 0,
+      "checkedAt": "2026-12-04T08:24:38.783Z",
+      "consecutivePasses": 1,
       "openIssueNumber": null,
-      "status": "audit-failed"
+      "status": "passed"
     },
     "desktop:/resources/free-ai-voice-generator/": {
       "checkedAt": "2026-12-04T07:41:02.369Z",
