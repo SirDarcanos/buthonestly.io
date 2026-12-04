@@ -1,7 +1,6 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
-import { spawnSync } from "node:child_process";
 import test from "node:test";
 
 import { createWindow } from "@mixmark-io/domino";
@@ -30,12 +29,10 @@ const withoutFencedCode = (markdown) =>
 const escapeRegExp = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 test("the production build exposes homepage and agent-readable navigation", async (context) => {
-  const build = spawnSync("pnpm", ["run", "build"], {
-    cwd: repositoryRoot,
-    encoding: "utf8",
-    maxBuffer: 10 * 1024 * 1024,
-  });
-  assert.equal(build.status, 0, build.stdout + build.stderr);
+  assert.ok(
+    existsSync(path.join(repositoryRoot, "dist/index.html")),
+    "Production output is missing; run pnpm run build before test:rendered.",
+  );
 
   const inventory = loadEssayInventory();
   await context.test(
