@@ -10,6 +10,9 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import test from "node:test";
+import { parse } from "yaml";
+
+import { requiresSiteBuild } from "../scripts/plan-ci-build.mjs";
 
 const repositoryRoot = path.resolve(import.meta.dirname, "..");
 
@@ -19,23 +22,109 @@ const run = (command, args) =>
     encoding: "utf8",
   });
 
-test("CI restores Astro's image cache after pnpm install --frozen-lockfile and before tests", () => {
-  const workflow = readFileSync(
-    path.join(repositoryRoot, ".github", "workflows", "ci.yml"),
-    "utf8",
+test("CI always runs general checks and verifies the output of one production build", () => {
+  const workflow = parse(
+    readFileSync(path.join(repositoryRoot, ".github/workflows/ci.yml"), "utf8"),
   );
-  const installIndex = workflow.indexOf(
-    "- run: pnpm install --frozen-lockfile",
+  const steps = workflow.jobs.verify.steps;
+  const step = (command) => steps.find(({ run }) => run === command);
+  const install = step("pnpm install --frozen-lockfile");
+  const restore = steps.find(({ id }) => id === "image_cache");
+  const plan = step("node scripts/plan-ci-build.mjs");
+  const builds = steps.filter(({ run }) => run === "pnpm run build");
+  const rendered = step("pnpm run test:rendered");
+  assert.equal(steps[0].with["fetch-depth"], 2);
+  assert.equal(
+    plan.env.PR_BASE_SHA,
+    "${{ github.event.pull_request.base.sha }}",
   );
-  const imageCacheIndex = workflow.indexOf("path: node_modules/.astro");
-  const testIndex = workflow.indexOf("run: pnpm test");
-
-  assert.notEqual(installIndex, -1, "CI must install dependencies");
-  assert.notEqual(imageCacheIndex, -1, "CI must cache Astro image derivatives");
-  assert.notEqual(testIndex, -1, "CI must run tests");
+  assert.equal(builds.length, 1);
+  for (const command of [
+    "pnpm test",
+    "pnpm run format:check",
+    "pnpm run check:links",
+  ]) {
+    assert.ok(step(command));
+    assert.equal(step(command).if, undefined);
+  }
+  assert.equal(builds[0].if, "steps.build_plan.outputs.required != 'false'");
+  assert.equal(rendered.if, builds[0].if);
+  const ordered = [plan, install, restore, builds[0], rendered].map((item) =>
+    steps.indexOf(item),
+  );
   assert.ok(
-    installIndex < imageCacheIndex && imageCacheIndex < testIndex,
-    "the Astro image cache must be restored after pnpm install --frozen-lockfile and before pnpm test",
+    ordered.every(
+      (index, i) => index >= 0 && (i === 0 || ordered[i - 1] < index),
+    ),
+  );
+});
+
+const base = "a".repeat(40);
+const head = "b".repeat(40);
+const source = "c".repeat(40);
+const pullRequest = { event: "pull_request", base };
+const gitFor =
+  (files, parents = `${head} ${base} ${source}`) =>
+  (args) => {
+    if (args[0] === "rev-list") return `${parents}\n`;
+    assert.deepEqual(args, [
+      "diff",
+      "--name-only",
+      "--no-renames",
+      "-z",
+      base,
+      "HEAD",
+      "--",
+    ]);
+    return [...files, ""].join("\0");
+  };
+
+test("only known documentation and test-case changes skip the PR site build", () => {
+  assert.equal(
+    requiresSiteBuild(
+      pullRequest,
+      gitFor(["README.md", "docs/guide.md", "test/example.test.mjs"]),
+    ),
+    false,
+  );
+  for (const file of [
+    "src/pages/index.astro",
+    "pnpm-lock.yaml",
+    "astro.config.mjs",
+    "scripts/check-rendered-site.mjs",
+    ".github/workflows/ci.yml",
+    "new-file.md",
+    "test/fixtures/image.jpg",
+  ]) {
+    assert.equal(
+      requiresSiteBuild(pullRequest, gitFor(["README.md", file])),
+      true,
+      file,
+    );
+  }
+  assert.equal(requiresSiteBuild(pullRequest, gitFor([])), true);
+});
+
+test("pushes and mismatched or unavailable PR diffs always build", () => {
+  const docs = ["README.md"];
+  assert.equal(requiresSiteBuild({ event: "push", base }, gitFor(docs)), true);
+  assert.equal(
+    requiresSiteBuild({ event: "pull_request" }, gitFor(docs)),
+    true,
+  );
+  assert.equal(
+    requiresSiteBuild(pullRequest, gitFor(docs, `${head} ${source}`)),
+    true,
+  );
+  assert.equal(
+    requiresSiteBuild(pullRequest, gitFor(docs, `${head} ${source} ${base}`)),
+    true,
+  );
+  assert.equal(
+    requiresSiteBuild(pullRequest, () => {
+      throw new Error("missing revision");
+    }),
+    true,
   );
 });
 

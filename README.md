@@ -80,6 +80,7 @@ To check the production output:
 
 ```bash
 pnpm run build
+pnpm run test:rendered
 pnpm run preview
 ```
 
@@ -158,7 +159,8 @@ Import `Figure`, `Gallery`, `QuickSummary`, `Callout`, and `Blockquote` from
 | Command                     | What it does                                                                                                  |
 | --------------------------- | ------------------------------------------------------------------------------------------------------------- |
 | `pnpm run dev`              | Dev server on port 4321.                                                                                      |
-| `pnpm test`                 | Runs the automated test suite, including deliberate CI-stage failure fixtures.                                |
+| `pnpm test`                 | Runs automated tests, including deliberate CI-stage failure fixtures.                                         |
+| `pnpm run test:rendered`    | Checks the rendered site in `dist/` after a production build.                                                 |
 | `pnpm run build`            | Builds to `dist/`, then projects editorial Markdown alternatives.                                             |
 | `pnpm run lint`             | Prettier check plus link check.                                                                               |
 | `pnpm run check:links`      | Verifies canonical internal links, publication safety, and local assets.                                      |
@@ -261,11 +263,11 @@ source-control steps.
 
 ## Automation
 
-| Workflow          | Runs                                   | Does                                                                                     |
-| ----------------- | -------------------------------------- | ---------------------------------------------------------------------------------------- |
-| `ci.yml`          | Pull requests, main pushes             | Tests failure detection, formatting, content, and production build.                      |
-| `publication.yml` | Hourly, site changes on `main`, manual | Deploys expected versions, resumes Kit broadcasts, and submits changed URLs to IndexNow. |
-| `related.yml`     | Essay pushes, manual                   | Regenerates and commits the semantic related-essay map.                                  |
+| Workflow          | Runs                                   | Does                                                                                                                          |
+| ----------------- | -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `ci.yml`          | Pull requests, main pushes             | Tests, formatting, and content checks; builds and verifies the production site unless the PR only changes docs or test cases. |
+| `publication.yml` | Hourly, site changes on `main`, manual | Deploys expected versions, resumes Kit broadcasts, and submits changed URLs to IndexNow.                                      |
+| `related.yml`     | Essay pushes, manual                   | Regenerates and commits the semantic related-essay map.                                                                       |
 
 Scheduled runs matter because a date passing is not a push. The publication
 orchestrator makes an essay live within the hourly window. It records a Kit draft
