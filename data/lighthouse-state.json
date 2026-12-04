@@ -769,11 +769,10 @@
       "status": "audit-failed"
     },
     "desktop:/resources/free-ai-voice-generator/": {
-      "checkedAt": "2026-11-02T16:54:28.983Z",
-      "consecutivePasses": 3,
-      "observationId": "41485947794:desktop",
+      "checkedAt": "2026-12-04T07:41:02.369Z",
+      "consecutivePasses": 0,
       "openIssueNumber": null,
-      "status": "passed"
+      "status": "audit-failed"
     },
     "desktop:/what-is-a-gpu/": {
       "checkedAt": "2026-12-04T07:39:10.986Z",
