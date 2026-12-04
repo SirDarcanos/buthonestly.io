@@ -11,7 +11,7 @@ const websiteHost =
 
 <Layout
   title="Privacy"
-  description="How this site handles your data: privacy-first, cookieless analytics with Fathom, no tracking, and no personal data."
+  description="How BUT. Honestly handles analytics, cookies, newsletter signups, and the request data used to serve the site."
   markdown
 >
   <Container section id="privacy" className="md:max-w-2xl">
@@ -19,10 +19,8 @@ const websiteHost =
     <h1 class="mt-3 text-4xl">Privacy</h1>
 
     <p class="mt-5">
-      The short version: this site doesn't track you, sets no cookies, and —
-      unless you choose to subscribe to the newsletter — collects nothing that
-      could identify you. There's no consent banner because there's nothing to
-      consent to.
+      I use analytics to understand what people read. You only give me your
+      email address if you choose to subscribe to the newsletter.
     </p>
 
     <h2 class="mt-12 text-2xl">Analytics</h2>
@@ -75,16 +73,11 @@ const websiteHost =
       anytime.
     </p>
 
-    <h2 class="mt-12 text-2xl">Cookies</h2>
+    <h2 class="mt-12 text-2xl">Cookies and browser storage</h2>
     <p class="mt-4">
-      None. This site sets no tracking or advertising cookies, which is exactly
-      why you won't see a cookie banner.
-    </p>
-    <p class="mt-4">
-      The only thing stored in your browser is a small preference — your choice
-      of light or dark theme — kept in <code>localStorage</code>. It never
-      leaves your device, isn't a cookie, and is sent to no one. Clearing your
-      browser storage removes it.
+      Fathom measures visits without cookies. The site saves your light or dark
+      theme in your browser’s <code>localStorage</code>. That preference isn’t
+      sent to me.
     </p>
 
     <h2 class="mt-12 text-2xl">In-browser tools</h2>
@@ -102,8 +95,9 @@ const websiteHost =
 
     <h2 class="mt-12 text-2xl">Hosting &amp; files</h2>
     <p class="mt-4">
-      {websiteHost} serves the website. Cloudflare serves downloads and media. These
-      hosts may process request data, such as IP addresses, to deliver files and protect
+      {websiteHost} hosts the website. Cloudflare handles DNS, proxies website requests,
+      and serves the downloads and narration files. The hosting provider and Cloudflare
+      may process request data, such as IP addresses, to deliver files and protect
       their services from abuse.
     </p>
 
@@ -113,6 +107,6 @@ const websiteHost =
       footer.
     </p>
 
-    <p class="mt-10 text-xs">Last updated: October 2026</p>
+    <p class="mt-10 text-xs">Last updated: December 2026</p>
   </Container>
 </Layout>
