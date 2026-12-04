@@ -88,6 +88,7 @@ const runNavigation = async ({ url, device, chromePath }) => {
       output: ["json", "html"],
       logLevel: "error",
       formFactor: device,
+      emulatedUserAgent: true,
       screenEmulation:
         device === "desktop"
           ? {
