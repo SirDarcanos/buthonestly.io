@@ -11,15 +11,16 @@ const tagLinks = tags.map((tag) => ({
   label: tag.name,
 }));
 
-const tagLinks1 = tagLinks.filter((_, i) => i % 2 === 0);
-const tagLinks2 = tagLinks.filter((_, i) => i % 2 === 1);
+const footerNavClass =
+  "font-sans text-sm leading-snug font-medium tracking-normal normal-case";
+const footerLinkClass = "text-muted";
 ---
 
 <footer id="footer" class="border-ink bg-surface text-muted border-t">
   <div
-    class="mx-auto flex w-full max-w-6xl flex-wrap gap-15 px-6 py-16 focus:outline-none md:px-10"
+    class="mx-auto grid w-full max-w-6xl gap-x-12 gap-y-10 px-6 pt-16 pb-10 md:px-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]"
   >
-    <div class="space-y flex-1 items-start space-y-6">
+    <div class="space-y-6">
       <Logo />
       <p class="elegant max-w-xs text-base">
         Clarity without the comfort. Essays on the messy overlap between humans
@@ -67,68 +68,56 @@ const tagLinks2 = tagLinks.filter((_, i) => i % 2 === 1);
         ]}
       />
     </div>
-    {
-      /* One topic list dealt into two columns, so two landmarks name one thing. */
-    }
-    <Nav
-      label="Topics"
-      links={tagLinks1}
-      class="flex-col gap-2"
-      linkClass="text-muted font-medium"
-    />
-    <Nav
-      label="Topics, continued"
-      links={tagLinks2}
-      class="flex-col gap-2"
-      linkClass="text-muted font-medium"
-    />
-    <Nav
-      label="Site"
-      links={[
-        {
-          href: "/about/",
-          label: "About",
-        },
-        {
-          href: "/resources/",
-          label: "Resources",
-        },
-        {
-          href: "/resources/free-ai-voice-generator/",
-          label: "AI Voice Generator",
-        },
-        {
-          href: "/terms-conditions/",
-          label: "Terms",
-        },
-        {
-          href: "/privacy/",
-          label: "Privacy",
-        },
-      ]}
-      class="flex-col gap-2"
-      linkClass="text-accent font-medium"
-    />
+    <div
+      class="grid content-start gap-8 sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]"
+    >
+      <Nav
+        label="Topics"
+        links={tagLinks}
+        class:list={[
+          footerNavClass,
+          "grid grid-cols-2 content-start gap-x-4 gap-y-2",
+        ]}
+        linkClass={footerLinkClass}
+      />
+      <Nav
+        label="Site"
+        links={[
+          {
+            href: "/about/",
+            label: "About",
+          },
+          {
+            href: "/resources/",
+            label: "Resources",
+          },
+          {
+            href: "/resources/free-ai-voice-generator/",
+            label: "AI Voice Generator",
+          },
+          {
+            href: "/privacy/",
+            label: "Privacy",
+          },
+        ]}
+        class:list={[
+          footerNavClass,
+          "grid grid-cols-2 content-start gap-x-4 gap-y-2 sm:grid-cols-1",
+        ]}
+        linkClass={footerLinkClass}
+      />
+    </div>
   </div>
-  <div
+  <p
     id="copyright"
-    class="meta mx-auto w-full max-w-6xl items-center justify-between px-6 pb-16 text-center focus:outline-none md:px-10"
+    class="mx-auto w-full max-w-6xl px-6 pb-12 text-center font-sans text-xs md:px-10"
   >
-    <p class="text-xs">© 2026 But Honestly</p>
-    <p class="mt-3 text-xs">
-      Prose is <a
-        href="https://creativecommons.org/licenses/by-nc-sa/4.0/"
-        target="_blank"
-        rel="noopener">CC BY-NC-SA 4.0</a
-      > &middot; Code is <a
-        href="https://www.gnu.org/licenses/old-licenses/gpl-2.0.html"
-        target="_blank"
-        rel="noopener">GPL v2 or later</a
-      > &middot; Site source is <a
-        href="https://github.com/SirDarcanos/buthonestly.io/blob/main/LICENSE"
-        target="_blank"
-        rel="noopener">MIT license</a
-      >
-    </p>
-  </div>
+    © 2026 BUT. Honestly <span class="mx-1" aria-hidden="true">·</span>
+    <a
+      class="hover:text-accent underline underline-offset-2"
+      href="/terms-conditions/#licensing"
+    >
+      Licensing and terms
+    </a>
+  </p>
 </footer>
