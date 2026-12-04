@@ -14,7 +14,11 @@ const { post } = Astro.props;
 <article class="space-y-3">
   {
     post.cover ? (
-      <Picture src={post.cover} alt={post.featuredImageAlt ?? ""} />
+      <Picture
+        src={post.cover}
+        alt={post.featuredImageAlt ?? ""}
+        sizes="auto, (min-width: 72rem) 32.25rem, (min-width: 48rem) calc((100vw - 7.5rem) / 2), calc(100vw - 3rem)"
+      />
     ) : null
   }
   <p class="meta mt-6">

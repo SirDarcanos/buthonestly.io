@@ -4,6 +4,7 @@ import Divider from "../components/Divider.astro";
 import Downloads from "../components/Downloads.astro";
 import Newsletter from "../components/Newsletter.astro";
 import Picture from "../components/Picture.astro";
+import { essayImageSizes } from "../lib/essay-images";
 import ReadTime from "../components/ReadTime.astro";
 import ShareLinks from "../components/ShareLinks.astro";
 import TableOfContents from "../components/TableOfContents.astro";
@@ -114,8 +115,7 @@ const jsonLd = [
             src={post.cover}
             alt={post.featuredImageAlt ?? ""}
             caption={post.featuredImageCaption ?? ""}
-            widths={[580, 768, 960, 1160, 1376]}
-            sizes="(max-width: 820px) 100vw, 580px"
+            sizes={essayImageSizes}
             class="w-full"
             priority
           />

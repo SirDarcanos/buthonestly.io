@@ -37,7 +37,8 @@ is a commit.
   then independently notifies IndexNow and delivers its Kit broadcast.
   Work-in-progress Essays live outside the built collection.
 - **Local-first images.** Covers and body images are committed, then optimized
-  in place (16:9 covers, opaque sources to JPEG) and re-encoded to AVIF/WebP.
+  in place (16:9 covers, opaque sources to JPEG). Astro serves AVIF with a
+  JPEG or PNG fallback, and WebP with a GIF fallback for GIF figures.
 - **Narration.** An optional audio filename adds an in-page player for a
   Narration hosted on the fixed media domain.
 - **Semantic related essays**, precomputed from sentence embeddings with

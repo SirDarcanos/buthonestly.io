@@ -64,9 +64,9 @@ accumulate and go out as a batch. Do not push on every change.
 
 ## Images
 
-Essay images are local-first and committed to git — they are build inputs
-that Astro re-encodes to AVIF/WebP for the site. Audio MP3s are the
-opposite: git-ignored, uploaded to R2.
+Essay images are local-first and committed to git. Astro serves AVIF with
+JPEG or PNG fallback; GIF figures keep WebP with GIF fallback. Audio MP3s
+are git-ignored and uploaded to R2.
 
 - **Covers must be 16:9**; ~1376px wide is the target (2× the reading column).
   `pnpm run images` enforces that and blocks on a non-16:9 cover — resizing by
@@ -81,7 +81,7 @@ opposite: git-ignored, uploaded to R2.
   exempt entirely — the
   optimizer ignores them and they need not be 16:9.
 - Covers: `cover: ./file.jpg` in frontmatter, required for every essay.
-  Rendered by `Picture.astro` as AVIF → WebP → JPEG.
+  `Picture.astro` serves AVIF with JPEG fallback for JPEG covers.
 - Body images use imported image metadata and `Figure`. Externally licensed
   photography keeps its linked credit in the caption children; original media
   may omit the caption. Never hand-write `<picture>` or `<img>` in essays.
