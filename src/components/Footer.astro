@@ -110,14 +110,30 @@ const footerLinkClass = "text-muted";
   </div>
   <p
     id="copyright"
-    class="mx-auto w-full max-w-6xl px-6 pb-12 text-center font-sans text-xs md:px-10"
+    class="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-center gap-x-2 gap-y-2 px-6 pb-12 text-center font-sans text-xs md:px-10"
   >
-    © 2026 BUT. Honestly <span class="mx-1" aria-hidden="true">·</span>
+    <span>
+      © 2026 BUT. Honestly <span class="mx-1" aria-hidden="true">·</span>
+      <a
+        class="hover:text-accent underline underline-offset-2"
+        href="/terms-conditions/#licensing"
+      >
+        Licensing and terms
+      </a>
+    </span>
+    <span class="hidden sm:inline" aria-hidden="true">·</span>
     <a
-      class="hover:text-accent underline underline-offset-2"
-      href="/terms-conditions/#licensing"
+      class="hover:text-accent inline-flex items-center gap-1.5"
+      href="https://spacefast.com/"
     >
-      Licensing and terms
+      Hosted at
+      <img
+        class="logo h-3 w-auto"
+        src="/spacefast-logo.svg"
+        width="1409"
+        height="200"
+        alt="Spacefast"
+      />
     </a>
   </p>
 </footer>
