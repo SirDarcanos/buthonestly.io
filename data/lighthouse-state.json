@@ -776,11 +776,10 @@
       "status": "passed"
     },
     "desktop:/what-is-a-gpu/": {
-      "checkedAt": "2026-11-02T16:54:28.983Z",
-      "consecutivePasses": 3,
-      "observationId": "41485947794:desktop",
+      "checkedAt": "2026-12-04T07:39:10.986Z",
+      "consecutivePasses": 0,
       "openIssueNumber": null,
-      "status": "passed"
+      "status": "audit-failed"
     },
     "desktop:/when-ai-stops-being-a-tool/": {
       "checkedAt": "2026-12-04T07:37:58.008Z",
