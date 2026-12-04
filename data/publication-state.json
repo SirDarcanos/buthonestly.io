@@ -9,6 +9,15 @@
         "status": "delivered"
       }
     },
+    "1password-cli-setup": {
+      "newsletter": {
+        "broadcastId": 27111879,
+        "status": "delivered"
+      },
+      "indexNow": {
+        "contentHash": "fb1531c3e03fb3bccf744aa9b4ad17a81e2ee3dcec5593184161521e1b15a612"
+      }
+    },
     "adhd-planner": {
       "indexNow": {
         "contentHash": "80bc68d563587471cc73e761dfb93751875b932564fc80f1a3cd1b34c5bee67b"
@@ -162,6 +171,15 @@
         "status": "delivered"
       }
     },
+    "leading-through-inquiry": {
+      "newsletter": {
+        "broadcastId": 27415812,
+        "status": "delivered"
+      },
+      "indexNow": {
+        "contentHash": "5e64dbc46e6c539c96e1321449c3750c765558800908151e1b2f425ce0e617c4"
+      }
+    },
     "learning-care-without-feeling": {
       "indexNow": {
         "contentHash": "f40d4b3c25b84a511f9b24a5bf6fcf8a0532bbe6fe3815e2bd2f0963f6fa9c45"
@@ -311,7 +329,7 @@
     },
     "what-is-vibe-coding-how-to-do-it": {
       "indexNow": {
-        "contentHash": "eb36f7c37ffc0a40cfbb3bae04f3fcedab8ba7d27c8593748abaf15509a2cf0d"
+        "contentHash": "c983f75838277f424d719972d4d98d6250306a31fd4512710c38e36fbee55aa0"
       },
       "newsletter": {
         "status": "delivered"
@@ -375,7 +393,7 @@
     },
     "wordpress-to-astro": {
       "indexNow": {
-        "contentHash": "049f49f47a5a3a0452014dc02eb55fbe9c4567de9edbe31f95f36040dacd468b"
+        "contentHash": "c75fe82c587e2756b03840a5c53f6381deb1c619f60f8dd9639f0aaa500dfc37"
       },
       "newsletter": {
         "status": "delivered"
