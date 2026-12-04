@@ -42,6 +42,7 @@ test("builds first and gives each command only the credentials it needs", async 
         PATH: env.PATH,
         HOME: env.HOME,
         CI: "true",
+        SITE_DEPLOY_PROVIDER: "spacefast",
         FATHOM_SITE_ID: env.FATHOM_SITE_ID,
       },
     ],

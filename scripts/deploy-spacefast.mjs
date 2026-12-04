@@ -75,6 +75,7 @@ export const createSpacefastDeploymentPort = ({
       PATH,
       HOME,
       CI: "true",
+      SITE_DEPLOY_PROVIDER: "spacefast",
       ...(FATHOM_SITE_ID ? { FATHOM_SITE_ID } : {}),
     });
     await prepareOutput(output);
