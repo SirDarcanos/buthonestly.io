@@ -1,6 +1,6 @@
 # Lighthouse and field-data monitoring
 
-This specification records the approved monitoring contract. Advisory monitoring is implemented; numeric budgets, regression issues, and blocking enforcement remain disabled until the baseline and maintainer approval are complete.
+Lighthouse and CrUX monitoring are advisory. Lighthouse is not a required pull-request check. Numeric budgets, automated regression issues, and blocking enforcement are not planned.
 
 ## Vocabulary
 
@@ -19,7 +19,7 @@ Regular checks cover:
 
 The `what-is-a-gpu` check also performs a controlled full-page scroll with a cold browser cache. It records first-party transferred image bytes and layout shifts separately from the normal navigation audit.
 
-Each result is the median of three runs for the same route and device. The workflow summary reports the aggregate Lighthouse performance score for context, but that score is not an enforcement input.
+Each result is the median of three runs for the same route and device. The workflow summary reports the aggregate Lighthouse performance score for context.
 
 ## Triggers
 
@@ -38,37 +38,21 @@ A qualifying pull request compares its head with its base commit on the same run
 
 After an expected Essay version becomes live, publication hands its slug and reader-facing content hash to separate monitoring. That check covers the Live Essay and homepage. Monitoring owns deduplication by content hash and never blocks publication follow-up.
 
-## Baseline and enforcement
+## Advisory baseline
 
-The first two months are advisory, covering four mobile and two desktop scheduled checks. Reports are collected without blocking pull requests or opening regression issues. Route-specific budgets are proposed from that evidence and require maintainer approval before enforcement.
+The first four complete mobile matrices and two complete desktop matrices from scheduled runs are retained as a reference. Completing the baseline does not change how monitoring runs. Reports distinguish first-party and third-party transfer so maintainers can investigate changes the site controls.
 
-Enforcement does not use the aggregate Lighthouse performance score. It uses:
+## Audit failures
 
-- route-specific LCP, CLS, script-transfer, and main-thread-work budgets
-- first-party transfer budgets distinct from third-party behavior
-- shared floors for accessibility, best practices, and SEO
-- relative pull-request regressions measured against the base commit
-- absolute limits for catastrophic regressions
-
-Production reports include third-party behavior, but third-party degradation does not fail a first-party pull-request budget.
-
-## Confirmation and recovery
-
-A broken route, failed audit, or accessibility, best-practices, or SEO regression is retried immediately. A confirmed retry fails the Lighthouse workflow and opens or updates an issue.
-
-A scheduled performance-budget regression is advisory on its first occurrence. The next scheduled occurrence must confirm it before the workflow fails and an issue opens.
-
-A post-publication performance regression is retried immediately. A confirmed retry fails only the separate Lighthouse workflow and opens or updates an issue; publication remains successful.
-
-There is one issue per route and device combination. Issues use `performance` and `needs-triage`, include run links and failed measurements, and close after two consecutive passing checks. Automated findings do not receive `ready-for-agent` before human triage.
+When an audit fails, Lighthouse monitoring retries that workload once. If it fails again, the Lighthouse workflow reports the failure and retains diagnostic artifacts. Metric values do not fail a run, and Lighthouse failures do not block pull requests or publication follow-up. Maintainers can run a route and device manually to verify a fix.
 
 ## State and reports
 
-`data/lighthouse-state.json` owns checked content hashes, consecutive outcomes, issue identities, and recovery state. It uses the repository's generated-state checkpoint pattern.
+`data/lighthouse-state.json` records checked content hashes, recent outcomes, and scheduled baseline observations. It uses the repository's generated-state checkpoint pattern.
 
 Each workflow writes concise metrics and deltas to its GitHub Actions summary. Lighthouse HTML and JSON reports remain workflow artifacts for 90 days. Raw reports are not committed.
 
-Run `npm run lighthouse:smoke` to build the production site, serve it locally, and perform one bounded real-browser mobile navigation audit. The opt-in smoke writes HTML and JSON reports under `artifacts/lighthouse-smoke/`; it is not part of the network-independent unit-test suite.
+Run `pnpm run lighthouse:smoke` to build the production site, serve it locally, and perform one bounded real-browser mobile navigation audit. The opt-in smoke writes HTML and JSON reports under `artifacts/lighthouse-smoke/`; it is not part of the network-independent unit-test suite.
 
 ## Pull-request build performance
 
