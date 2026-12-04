@@ -791,8 +791,8 @@
       "status": "passed"
     },
     "mobile:/": {
-      "checkedAt": "2026-12-04T07:24:56.577Z",
-      "consecutivePasses": 29,
+      "checkedAt": "2026-12-04T07:30:48.012Z",
+      "consecutivePasses": 30,
       "openIssueNumber": null,
       "status": "passed"
     },
