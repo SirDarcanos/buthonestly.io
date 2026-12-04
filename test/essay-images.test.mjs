@@ -22,14 +22,16 @@ const component = (file) =>
 const page = `---
 import Picture from ${component("Picture.astro")};
 import FeaturedPost from ${component("FeaturedPost.astro")};
+import Highlight from ${component("Highlight.astro")};
 import Figure from ${component("content/Figure.astro")};
 import Gallery from ${component("content/Gallery.astro")};
 import cover from "./cover.jpg";
 import diagram from "./diagram.jpg";
-const post = { cover, featuredImageAlt: "Cover alt", date: "2026-01-01", title: "Essay", body: "Essay body", url: "/essay/" };
+const post = { cover, featuredImageAlt: "Cover alt", date: "2026-01-01", title: "Essay", body: "Essay body", url: "/essay/", categories: [], tags: [], excerpt: "Essay excerpt" };
 ---
 <div id="cover"><Picture src={cover} alt="Cover alt" sizes="688px" priority caption={'<a href="https://example.com/cover">Cover credit</a>'} /></div>
 <div id="card"><FeaturedPost post={post} /></div>
+<Highlight post={post} />
 <Gallery><Figure src={diagram} alt="Diagram alt"><a href="https://example.com/diagram">Diagram credit</a></Figure></Gallery>
 `;
 
@@ -87,14 +89,15 @@ test(
     }
     execFileSync(
       process.execPath,
-      [path.join(modules, "astro/bin/astro.mjs"), "build", "--root", root],
-      { timeout: 25000 },
+      [path.join(modules, "astro/bin/astro.mjs"), "build"],
+      { cwd: root, timeout: 25000 },
     );
     const doc = domino.createDocument(
       await readFile(path.join(root, "dist/index.html"), "utf8"),
     );
     const cover = doc.querySelector("#cover picture");
     const card = doc.querySelector("#card picture");
+    const highlight = doc.querySelector("#highlight picture");
     const figure = doc.querySelector(".content-gallery picture");
     const coverProps = {
       alt: "Cover alt",
@@ -103,6 +106,10 @@ test(
       loading: "eager",
     };
     const coverImg = checkPicture(cover, coverProps);
+    checkPicture(highlight, {
+      ...coverProps,
+      widths: [384, 580, 768, 1160, 1376],
+    });
     const cardImg = checkPicture(card, { ...coverProps, loading: "lazy" });
     const figureImg = checkPicture(figure, {
       alt: "Diagram alt",

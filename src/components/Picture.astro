@@ -10,6 +10,7 @@ interface Props {
   src: ImageMetadata;
   alt: string;
   sizes: string;
+  widths?: number[];
   class?: string;
   caption?: string;
   priority?: boolean;
@@ -20,6 +21,7 @@ const {
   src,
   alt,
   sizes,
+  widths = essayImageWidths,
   class: className,
   caption = "",
   priority = false,
@@ -59,7 +61,7 @@ const captionHtml = caption.replace(/<a\b[^>]*>/gi, secureCaptionAnchor);
     src={src}
     alt={alt}
     width={essayImageWidth(src.width)}
-    widths={essayImageWidths}
+    widths={widths}
     sizes={sizes}
     formats={["avif", "webp"]}
     loading={priority ? "eager" : "lazy"}

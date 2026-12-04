@@ -4,6 +4,7 @@ import Picture from "./Picture.astro";
 import ReadTime from "./ReadTime.astro";
 import TaxLinks from "./TaxLinks.astro";
 
+import { essayImageWidths } from "../lib/essay-images";
 import { type Post } from "../types.ts";
 
 interface Props {
@@ -31,7 +32,8 @@ const postDate = new Date(post.date).toLocaleString("default", {
     <Picture
       src={post.cover!}
       alt={post.featuredImageAlt ?? ""}
-      sizes="(min-width: 72rem) 579px, (min-width: 820px) calc((100vw - 9rem) * 1.35 / 2.35), (min-width: 48rem) calc(100vw - 5rem), calc(100vw - 3rem)"
+      widths={[...essayImageWidths, 580]}
+      sizes="(min-width: 72rem) 580px, (min-width: 820px) calc((100vw - 9rem) * 1.35 / 2.35), (min-width: 48rem) calc(100vw - 5rem), calc(100vw - 3rem)"
       class="w-full"
       priority
     />
