@@ -1,6 +1,11 @@
 ---
 import { Picture } from "astro:assets";
 import type { ImageMetadata } from "astro";
+import {
+  essayImageSizes,
+  essayImageWidth,
+  essayImageWidths,
+} from "../../lib/essay-images";
 
 interface Props {
   src: ImageMetadata;
@@ -16,12 +21,14 @@ const formats = src.format === "gif" ? ["webp"] : ["avif", "webp"];
   <Picture
     src={src}
     alt={alt}
-    widths={[580, 768, 960, 1160, 1376]}
-    sizes="(max-width: 820px) 100vw, 580px"
+    width={essayImageWidth(src.width)}
+    widths={essayImageWidths}
+    sizes={`auto, ${essayImageSizes}`}
     formats={formats}
     loading="lazy"
     decoding="async"
-    class="block h-auto max-w-full"
+    style={`--figure-ratio: ${src.width} / ${src.height}`}
+    class="block aspect-(--figure-ratio) h-auto max-w-full"
   />
   {
     hasCaption && (

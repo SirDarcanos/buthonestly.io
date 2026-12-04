@@ -31,8 +31,7 @@ const postDate = new Date(post.date).toLocaleString("default", {
     <Picture
       src={post.cover!}
       alt={post.featuredImageAlt ?? ""}
-      widths={[580, 768, 960, 1160, 1376]}
-      sizes="(max-width: 820px) 100vw, 580px"
+      sizes="(min-width: 72rem) 579px, (min-width: 820px) calc((100vw - 9rem) * 1.35 / 2.35), (min-width: 48rem) calc(100vw - 5rem), calc(100vw - 3rem)"
       class="w-full"
       priority
     />
