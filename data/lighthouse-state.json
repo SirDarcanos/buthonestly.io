@@ -763,32 +763,37 @@
   "issues": {},
   "outcomes": {
     "desktop:/": {
-      "checkedAt": "2026-12-04T08:24:38.783Z",
-      "consecutivePasses": 1,
+      "checkedAt": "2026-12-07T18:40:45.243Z",
+      "consecutivePasses": 2,
+      "observationId": "47893369794:desktop",
       "openIssueNumber": null,
       "status": "passed"
     },
     "desktop:/resources/free-ai-voice-generator/": {
-      "checkedAt": "2026-12-04T07:41:02.369Z",
-      "consecutivePasses": 0,
+      "checkedAt": "2026-12-07T18:40:45.243Z",
+      "consecutivePasses": 1,
+      "observationId": "47893369794:desktop",
       "openIssueNumber": null,
-      "status": "audit-failed"
+      "status": "passed"
     },
     "desktop:/what-is-a-gpu/": {
-      "checkedAt": "2026-12-04T07:39:10.986Z",
-      "consecutivePasses": 0,
+      "checkedAt": "2026-12-07T18:40:45.243Z",
+      "consecutivePasses": 1,
+      "observationId": "47893369794:desktop",
       "openIssueNumber": null,
-      "status": "audit-failed"
+      "status": "passed"
     },
     "desktop:/when-ai-stops-being-a-tool/": {
-      "checkedAt": "2026-12-04T07:37:58.008Z",
-      "consecutivePasses": 0,
+      "checkedAt": "2026-12-07T18:40:45.243Z",
+      "consecutivePasses": 1,
+      "observationId": "47893369794:desktop",
       "openIssueNumber": null,
-      "status": "audit-failed"
+      "status": "passed"
     },
     "mobile:/": {
-      "checkedAt": "2026-12-04T07:30:48.012Z",
-      "consecutivePasses": 30,
+      "checkedAt": "2026-12-07T18:40:45.243Z",
+      "consecutivePasses": 31,
+      "observationId": "47893369794:mobile",
       "openIssueNumber": null,
       "status": "passed"
     },
@@ -841,8 +846,9 @@
       "status": "passed"
     },
     "mobile:/resources/free-ai-voice-generator/": {
-      "checkedAt": "2026-12-04T07:34:59.103Z",
-      "consecutivePasses": 6,
+      "checkedAt": "2026-12-07T18:40:45.243Z",
+      "consecutivePasses": 7,
+      "observationId": "47893369794:mobile",
       "openIssueNumber": null,
       "status": "passed"
     },
@@ -859,8 +865,9 @@
       "status": "passed"
     },
     "mobile:/what-is-a-gpu/": {
-      "checkedAt": "2026-12-04T07:33:18.927Z",
-      "consecutivePasses": 7,
+      "checkedAt": "2026-12-07T18:40:45.243Z",
+      "consecutivePasses": 8,
+      "observationId": "47893369794:mobile",
       "openIssueNumber": null,
       "status": "passed"
     },
@@ -871,8 +878,9 @@
       "status": "passed"
     },
     "mobile:/when-ai-stops-being-a-tool/": {
-      "checkedAt": "2026-12-04T07:32:04.823Z",
-      "consecutivePasses": 7,
+      "checkedAt": "2026-12-07T18:40:45.243Z",
+      "consecutivePasses": 8,
+      "observationId": "47893369794:mobile",
       "openIssueNumber": null,
       "status": "passed"
     },
